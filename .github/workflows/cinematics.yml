@@ -30,6 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python polder-cinematics/resource-pack/tools/check_pack.py
+      - run: python polder-cinematics/resource-pack/tools/test_pack.py
       - run: mvn -B -U -pl polder-cinematics -am clean verify
       - run: python scripts/package-cinematics.py
       - uses: actions/upload-artifact@v4

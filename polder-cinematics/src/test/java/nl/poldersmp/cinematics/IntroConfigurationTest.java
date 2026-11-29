@@ -26,6 +26,19 @@ class IntroConfigurationTest {
   }
 
   @Test
+  void routeSetupCopyKeepsDefaultsWithoutAddingThemToTheOperatorFile() throws Exception {
+    var original = load("duration-seconds: 16.5\npoints: []\n");
+    var edited = IntroConfiguration.editableCopy(original);
+    edited.set("spawn.y", 160);
+    assertEquals("CATMULL_ROM", edited.getString("curve"));
+    assertEquals("SMOOTHSTEP", edited.getString("easing"));
+    assertTrue(edited.getBoolean("sounds"));
+    assertEquals(16.5, edited.getDouble("duration-seconds"));
+    assertFalse(edited.saveToString().contains("curve:"));
+    assertFalse(original.contains("spawn.y", true), "Editing must not mutate original route");
+  }
+
+  @Test
   void partialLegacyFilePreservesRouteAndOperatorPreferences() throws Exception {
     var y =
         load(

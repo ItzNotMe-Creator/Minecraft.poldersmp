@@ -3,7 +3,7 @@
 ## Install the cinematic repair
 
 1. Stop the lobby normally. Keep a copy of the existing JAR and `plugins/PolderCinematics` folder.
-2. Replace the old PolderCinematics JAR with **PolderCinematics.jar 1.9.3-sovereign** in `Lobby/plugins`. Keep one version of that plugin installed.
+2. Replace the old PolderCinematics JAR with **PolderCinematics.jar 1.9.4-sovereign** in `Lobby/plugins`. Keep one version of that plugin installed.
 3. Keep `config.yml`, `effects.yml`, the recovery database, and your recorded route. Do not delete them to repair this error.
 4. Start the existing Paper **26.3 / Java 25** lobby. The plugin supplies missing old settings in memory. It does not rewrite the route.
 5. Join with Minecraft 26.3 and accept the resource pack. Run `/joinintro pack status`, then `/joinintro preview`.

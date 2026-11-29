@@ -1300,8 +1300,7 @@ public final class PolderCinematics extends JavaPlugin implements Listener, TabE
          if (chunks.size() > this.config.getInt("maximum-chunks")) {
             throw new IllegalArgumentException("Generated route exceeds chunk budget");
          } else {
-            YamlConfiguration candidate = new YamlConfiguration();
-            candidate.loadFromString(this.config.saveToString());
+            YamlConfiguration candidate = IntroConfiguration.editableCopy(this.config);
             candidate.createSection("spawn", this.point(origin));
             List<Map<String, Object>> points = new ArrayList<>();
 

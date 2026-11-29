@@ -83,7 +83,8 @@ final class PackManager implements Listener, AutoCloseable {
   }
   static boolean builtInLegacyUrl(String url) {
     return Set.of(
-      "https://raw.githubusercontent.com/ItzNotMe-Creator/Minecraft.poldersmp/e366e1b464ef4c2f6fc372a36054222006210027/resource-packs/PolderCinematics-1.9.1.zip"
+      "https://raw.githubusercontent.com/ItzNotMe-Creator/Minecraft.poldersmp/e366e1b464ef4c2f6fc372a36054222006210027/resource-packs/PolderCinematics-1.9.1.zip",
+      "https://raw.githubusercontent.com/ItzNotMe-Creator/Minecraft.poldersmp/8b7fb52a45c9afe6d12b4b913fd10e3bd1c79993/resource-packs/PolderCinematics-1.9.2-Paper26.3.zip"
     ).contains(url);
   }
   boolean loaded(Player p){var s=sessions.get(p.getUniqueId());return options.enabled && s!=null && s.state==1;}

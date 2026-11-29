@@ -652,3 +652,16 @@ values, without truncating fractional seconds. `/joinintro duration 16.5` uses
 the same validation. Whole-valued tick/chunk settings such as `30.0` load too;
 fractions are still rejected where an integer is required. Loading preserves the
 existing file and route. See [the installation guide](docs/PAPER-26.3.md).
+
+### Cinematics 1.9.4 custom pack and missing-texture repair
+
+Custom model textures now use Minecraft 26.3's item atlas. The pack includes
+13 coordinated models: articulated armor, wing blades, gate, crown, fans, ring,
+orbit relic, sigil and flying fragments. A smaller, higher, thin animated frame
+replaces the old oversized bars. Player heads retain their profile, routes and
+configuration remain intact, and known old bundled pack URLs migrate in memory.
+See [pack setup and editable assets](polder-cinematics/RESOURCE-PACK.md).
+New resource-graph tests reproduce the old purple/black texture defect and check
+animation frames, missing references and HUD dimensions.
+The custom rig now aligns its face and chest with the front camera. Real client
+verification details and limitations are recorded in BUILD-REPORT.txt.

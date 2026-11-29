@@ -1116,3 +1116,66 @@ probes, including duration/reload/waypoint preservation. /joinintro reached its
 normal player-only handler instead of disabled-plugin error. Stopped gracefully;
 cinematic SQLite integrity passed and config hash stayed identical. Final native
 restart log: cinematic193-restart-pass.log. No additional production changes followed.
+
+CINEMATICS 1.9.4 — CUSTOM ASSETS AND CLIENT RENDERING REPAIR — 2026-11-29
+Owner confirms1.9.3 starts, but reports purple/black avatar objects and oversized,
+low HUD bars. Inspected the official26.3 client and found two concrete defects:
+(1) Item atlas scans textures/item, while the old cinematic models reference
+textures/model. Existing PNGs there were not sufficient to render material faces.
+(2) Vanilla FontSet filters title glyph advances above32 units. One wide frame
+rendered as a missing-character square in the actual26.3 client. New frame uses
+four cells per animation frame (22-unit advance), preserving a clear center.
+
+Rebuilt13 original meshes with a coordinated dark teal/gold/mint palette and
+animated energy:5 articulated armor parts, wing, gate, fan, crown, ring, relic,
+fragment and sigil. Player-profile head is retained. Custom armor is a visual
+double, not a full player-skin body. Orbit items, runes and flying fragments now
+use pack models for the owner; these private assets are not sent to other viewers.
+Original namespaced elytra and four sound cues remain. Supporting particles are
+vanilla; no global vanilla texture/font/shader replacement, inventory or terrain
+mutation. Existing display/session limits remain in force.
+
+Frame glyph height48 replaces64, ascent27 replaces25; thin animated rails replace
+opaque panels. An original compact5x7 caption alphabet renders below the avatar.
+GUI scale/aspect ratio still affect layout; this does not claim arbitrary edge
+anchoring on every monitor. Added reproducible asset-authoring and ZIP scripts,
+full resource-graph checks and mutation regressions. Known old bundled pack URLs
+migrate in memory, retaining custom URLs and existing files.
+
+Actual client test also exposed /joinintro setup replace dropping in-memory
+defaults from partial config files (curve became null). Editable route copies now
+retain defaults without writing them into the operator file; regression test added.
+
+Executed Maven clean verify during development and full reactor verify after final
+code/resources:218 tests PASS (Common11, Core149, Lobby21, Cinematics37), zero
+failures/errors/skips. Velocity compiles/packages. Eight Python pack-regression
+tests PASS, including atlas path, missing textures, variable references, animation
+bounds, geometry, compact HUD and wide-glyph rejection. Both pack validators pass.
+Final build log: cinematic194-final-build.log. Production JAR excludes probes.
+JAR14571687bytes SHA256:
+992f889ceedf80c444663988e7162ef22ba63c48366ef3ea45cf7bd8cd29d55e
+Pack60files SHA1:27f5447df6c586fbac342c2e6723e84fbd1f0486
+Immutable HTTPS pack bytes downloaded and independently hash-verified:
+https://raw.githubusercontent.com/ItzNotMe-Creator/Minecraft.poldersmp/4f6b82163a5b6aa08d8d39ff38151b3083113703/resource-packs/PolderCinematics-1.9.4-Paper26.3.zip
+
+Final JAR startup tested on marked loopback-only Paper26.3-237/Java25 with Core,
+Lobby, WorldGuard, WorldEdit and PlaceholderAPI. Paper26Probe and decimal-config
+probe PASS, confirming16.5duration, quoted30.0ticks, unchanged saved route bytes and
+SQLite readiness. Test-only PackVisualProbe observes full playback and restoration;
+its source/build script is included, never the probe inside the production JAR.
+
+Native graphical verification: official Minecraft26.3 client/JDK25, original client
+assets and libraries verified against official SHA1 manifests. Xvfb with Mesa
+llvmpipe/EGL renders1280x720, GUI scale3. The client's explicit SOCKS transport is
+bridged through the environment-approved HTTP proxy; HTTPS certificate checks are
+retained. Both hosted server packs download and reload together in the real client,
+with no custom-model/font parsing errors. Software-renderer timing is not a server
+performance benchmark. No audio output device exists here, so listening is unverified.
+
+Initial full client playback reports PACK VISUAL LIFECYCLE PASS: all13 model types,
+maximum74 owned entities, zero leftovers, inventory/health/gamemode restored.
+Review of actual captured frames confirms textured armor, wing blades, fragments,
+sculptures and segmented HUD. It also exposed the model-north/player-forward
+mismatch: the head showed its back to the front camera. Rig meshes now have a
+local180degree Y correction, keeping joint positions/flight motion unchanged.
+Regression checks cover front-facing orientation at four spawn yaw values.

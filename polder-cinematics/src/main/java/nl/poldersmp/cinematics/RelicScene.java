@@ -174,10 +174,7 @@ final class RelicScene implements AutoCloseable {
    private void hud(CameraPath.Point camera, double seconds, boolean landing) {
       if (this.settings.sculpture().banners()) {
          if(packed) {
-           String word="POLDERSMP".substring(0,Math.clamp((int)(seconds*13)+1,1,9));
-           Component line=landing&&seconds>2.15?Component.text("\uE001").font(Key.key("poldersmp:cinematic")):
-             ArrivalRenderer.text(landing?"<gold><player></gold> <white>• YOUR LEGEND BEGINS</white>":"<gradient:#ffd166:#39efbe><bold>"+word+"</bold></gradient>",player);
-           player.showTitle(Title.title(Component.text("\uE004").font(Key.key("poldersmp:cinematic")),line,Times.times(Duration.ZERO,Duration.ofMillis(300),Duration.ofMillis(150))));
+           PackedHud.draw(player,seconds,landing);
            return;
          }
          Location eye = new Location(this.anchor.getWorld(), camera.x(), camera.y() + 1.62, camera.z(), camera.yaw(), camera.pitch());

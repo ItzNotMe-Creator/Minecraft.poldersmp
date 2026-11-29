@@ -30,6 +30,8 @@ import org.bukkit.Particle.DustTransition;
 import org.bukkit.block.Block;
 import org.bukkit.block.TileState;
 import org.bukkit.entity.BlockDisplay;
+import org.bukkit.entity.Display;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Mannequin;
@@ -184,7 +186,9 @@ final class ArrivalRenderer {
       private final Predicate<Location> safeCamera;
       private Mannequin body;
       private final RelicScene relic;
-      private final List<BlockDisplay> debris = new ArrayList<>();
+      private final List<Display> debris = new ArrayList<>();
+      private final Set<Entity> privatePacked = new HashSet<>();
+      private final Set<Entity> sigils = new HashSet<>();
       private boolean impacted;
       private final double duration;
       private final long started = System.nanoTime();
@@ -223,19 +227,39 @@ final class ArrivalRenderer {
                for (int i = 0; i < 4; i++) {
                   ItemDisplay display = ArrivalRenderer.this.assets.create(anchor.clone().add(0.0, 1.0, 0.0), ItemDisplay.class, player.getUniqueId());
                   this.entities.add(display);
-                  display.setItemStack(new ItemStack(i % 2 == 0 ? Material.TOTEM_OF_UNDYING : ArrivalRenderer.this.settings.crystal()));
-                  display.setItemDisplayTransform(ItemDisplayTransform.FIXED);
+                  if (packed()) {
+                     display.setItemStack(packedItem(i % 2 == 0 ? "relic" : "crown"));
+                     display.setItemDisplayTransform(ItemDisplayTransform.NONE);
+                     display.setBrightness(new Display.Brightness(15, 15));
+                     this.privatePacked.add(display);
+                  } else {
+                     display.setItemStack(new ItemStack(i % 2 == 0 ? Material.TOTEM_OF_UNDYING : ArrivalRenderer.this.settings.crystal()));
+                     display.setItemDisplayTransform(ItemDisplayTransform.FIXED);
+                  }
                   display.setInterpolationDuration(2);
                   display.setTeleportDuration(2);
                   display.setViewRange(0.5F);
                   display.setShadowRadius(0.0F);
-                  display.setGlowing(true);
+                  display.setGlowing(!packed());
                   display.setGlowColorOverride(i % 2 == 0 ? ArrivalRenderer.this.settings.secondary() : ArrivalRenderer.this.settings.primary());
                }
             }
 
             if (ArrivalRenderer.this.settings.enabled() && ArrivalRenderer.this.settings.runes()) {
                for (int i = 0; i < 2; i++) {
+                  if (packed()) {
+                     ItemDisplay rune = ArrivalRenderer.this.assets.create(anchor.clone().add(0, 1, 0), ItemDisplay.class, player.getUniqueId());
+                     this.entities.add(rune);
+                     this.privatePacked.add(rune);
+                     this.sigils.add(rune);
+                     rune.setItemStack(packedItem("sigil"));
+                     rune.setItemDisplayTransform(ItemDisplayTransform.NONE);
+                     rune.setBrightness(new Display.Brightness(15, 15));
+                     rune.setInterpolationDuration(2);
+                     rune.setTeleportDuration(2);
+                     rune.setViewRange(.375f);
+                     continue;
+                  }
                   TextDisplay rune = ArrivalRenderer.this.assets.create(anchor.clone().add(0.0, 1.0, 0.0), TextDisplay.class, player.getUniqueId());
                   this.entities.add(rune);
                   rune.text(Component.text("✦ ◇ ✦", TextColor.color(ArrivalRenderer.this.settings.accent().asRGB())).decorate(TextDecoration.BOLD));
@@ -253,6 +277,16 @@ final class ArrivalRenderer {
             this.close();
             throw var12;
          }
+      }
+
+      private boolean packed() { return this.relic != null && this.relic.packed(); }
+
+      private ItemStack packedItem(String model) {
+         ItemStack item = new ItemStack(Material.PAPER);
+         ItemMeta meta = item.getItemMeta();
+         meta.setItemModel(new NamespacedKey("poldersmp", model));
+         item.setItemMeta(meta);
+         return item;
       }
 
       private void createHero() {
@@ -289,10 +323,21 @@ final class ArrivalRenderer {
             if (sample.getWorld().isChunkLoaded(sample.getBlockX() >> 4, sample.getBlockZ() >> 4) && sample.getWorld().getWorldBorder().isInside(sample)) {
                Block block = sample.getBlock();
                if (block.getType().isSolid() && !(block.getState() instanceof TileState)) {
-                  BlockDisplay fragment = ArrivalRenderer.this.assets.create(this.anchor.clone(), BlockDisplay.class, this.player.getUniqueId());
+                  Display fragment;
+                  if (packed()) {
+                     ItemDisplay custom = ArrivalRenderer.this.assets.create(this.anchor.clone(), ItemDisplay.class, this.player.getUniqueId());
+                     custom.setItemStack(packedItem("fragment"));
+                     custom.setItemDisplayTransform(ItemDisplayTransform.NONE);
+                     custom.setBrightness(new Display.Brightness(15, 15));
+                     fragment = custom;
+                     this.privatePacked.add(fragment);
+                  } else {
+                     BlockDisplay nativeBlock = ArrivalRenderer.this.assets.create(this.anchor.clone(), BlockDisplay.class, this.player.getUniqueId());
+                     nativeBlock.setBlock(block.getBlockData().clone());
+                     fragment = nativeBlock;
+                  }
                   this.entities.add(fragment);
                   this.debris.add(fragment);
-                  fragment.setBlock(block.getBlockData().clone());
                   fragment.setTeleportDuration(2);
                   fragment.setInterpolationDuration(2);
                   fragment.setShadowRadius(0.0F);
@@ -303,13 +348,13 @@ final class ArrivalRenderer {
          }
       }
 
-      private void moveFragment(BlockDisplay fragment, HeroMotion.Fragment motion) {
+      private void moveFragment(Display fragment, HeroMotion.Fragment motion) {
          fragment.teleport(this.anchor.clone().add(motion.x(), motion.y(), motion.z()));
          float scale = motion.scale();
          fragment.setInterpolationDelay(0);
          fragment.setTransformation(
             new Transformation(
-               new Vector3f(-scale / 2.0F, -scale / 2.0F, -scale / 2.0F),
+               fragment instanceof ItemDisplay ? new Vector3f() : new Vector3f(-scale / 2.0F, -scale / 2.0F, -scale / 2.0F),
                new Quaternionf().rotateXYZ((float)motion.angle(), (float)motion.angle() * 0.7F, 0.3F),
                new Vector3f(scale),
                new Quaternionf()
@@ -395,7 +440,7 @@ final class ArrivalRenderer {
          for (Player viewer : this.viewers()) {
             now.add(viewer.getUniqueId());
             if (this.shown.add(viewer.getUniqueId())) {
-               this.entities.forEach(e -> { if(e == this.body && viewer.equals(this.player) && this.relic != null && this.relic.rigged()) ArrivalRenderer.this.assets.hide(viewer,e); else ArrivalRenderer.this.assets.show(viewer,e); });
+               this.entities.forEach(e -> { if (this.privatePacked.contains(e) && !viewer.equals(this.player)) return; if(e == this.body && viewer.equals(this.player) && this.relic != null && this.relic.rigged()) ArrivalRenderer.this.assets.hide(viewer,e); else ArrivalRenderer.this.assets.show(viewer,e); });
             }
          }
 
@@ -438,9 +483,9 @@ final class ArrivalRenderer {
             int index = 0;
 
             for (Entity entity : this.entities) {
-               if (entity.isValid() && !(entity instanceof Mannequin) && !(entity instanceof BlockDisplay)) {
+               if (entity.isValid() && !(entity instanceof Mannequin) && !(entity instanceof BlockDisplay) && !this.debris.contains(entity)) {
                   double angle = seconds * 1.9 + index * Math.PI / 2.0;
-                  double radius = entity instanceof TextDisplay ? 2.1 : 1.4;
+                  double radius = entity instanceof TextDisplay || this.sigils.contains(entity) ? 2.1 : 1.4;
                   if (t > 0.38 && t < 0.58) {
                      radius *= 1.0 - (t - 0.38) / 0.2 * 0.7;
                   }
@@ -449,7 +494,7 @@ final class ArrivalRenderer {
                      radius *= 0.5 + (t - 0.58) * 3.0;
                   }
 
-                  double y = entity instanceof TextDisplay ? 1.35 + Math.sin(seconds * 1.6 + index) * 0.25 : 1.05 + Math.sin(seconds * 2.0 + index) * 0.35;
+                  double y = entity instanceof TextDisplay || this.sigils.contains(entity) ? 1.35 + Math.sin(seconds * 1.6 + index) * 0.25 : 1.05 + Math.sin(seconds * 2.0 + index) * 0.35;
                   Location pos = this.anchor.clone().add(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
                   pos.setYaw((float)(-Math.toDegrees(angle) + 90.0));
                   pos.setPitch(0.0F);
@@ -621,6 +666,8 @@ final class ArrivalRenderer {
 
             this.entities.clear();
             this.debris.clear();
+            this.privatePacked.clear();
+            this.sigils.clear();
             this.shown.clear();
          }
       }

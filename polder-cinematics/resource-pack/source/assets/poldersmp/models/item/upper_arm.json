@@ -1,10 +1,13 @@
 {
-  "credit": "Original PolderSMP cinematic art",
+  "credit": "Original PolderSMP Sovereign art",
   "ambientocclusion": false,
   "textures": {
-    "jade": "poldersmp:model/jade",
-    "crystal": "poldersmp:model/crystal",
-    "gold": "poldersmp:model/gold"
+    "armor": "poldersmp:item/sovereign/armor",
+    "joint": "poldersmp:item/sovereign/joint",
+    "gold": "poldersmp:item/sovereign/gold",
+    "aether": "poldersmp:item/sovereign/aether",
+    "etched_stone": "poldersmp:item/sovereign/etched_stone",
+    "particle": "poldersmp:item/sovereign/armor"
   },
   "elements": [
     {
@@ -15,12 +18,12 @@
       ],
       "to": [
         14,
-        15,
+        16,
         13
       ],
       "faces": {
         "north": {
-          "texture": "#jade",
+          "texture": "#joint",
           "uv": [
             0,
             0,
@@ -29,7 +32,7 @@
           ]
         },
         "south": {
-          "texture": "#jade",
+          "texture": "#joint",
           "uv": [
             0,
             0,
@@ -38,7 +41,7 @@
           ]
         },
         "east": {
-          "texture": "#jade",
+          "texture": "#joint",
           "uv": [
             0,
             0,
@@ -47,7 +50,7 @@
           ]
         },
         "west": {
-          "texture": "#jade",
+          "texture": "#joint",
           "uv": [
             0,
             0,
@@ -56,7 +59,7 @@
           ]
         },
         "up": {
-          "texture": "#jade",
+          "texture": "#joint",
           "uv": [
             0,
             0,
@@ -65,7 +68,7 @@
           ]
         },
         "down": {
-          "texture": "#jade",
+          "texture": "#joint",
           "uv": [
             0,
             0,
@@ -78,17 +81,153 @@
     {
       "from": [
         0,
+        9,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#armor",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        12,
+        -0.4
+      ],
+      "to": [
+        16,
+        14,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#gold",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#gold",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#gold",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#gold",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#gold",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3,
+        1
+      ],
+      "to": [
+        13,
         10,
-        1
-      ],
-      "to": [
-        16,
-        16,
         15
       ],
       "faces": {
         "north": {
-          "texture": "#gold",
+          "texture": "#armor",
           "uv": [
             0,
             0,
@@ -97,7 +236,7 @@
           ]
         },
         "south": {
-          "texture": "#gold",
+          "texture": "#armor",
           "uv": [
             0,
             0,
@@ -106,7 +245,7 @@
           ]
         },
         "east": {
-          "texture": "#gold",
+          "texture": "#armor",
           "uv": [
             0,
             0,
@@ -115,7 +254,7 @@
           ]
         },
         "west": {
-          "texture": "#gold",
+          "texture": "#armor",
           "uv": [
             0,
             0,
@@ -124,7 +263,7 @@
           ]
         },
         "up": {
-          "texture": "#gold",
+          "texture": "#armor",
           "uv": [
             0,
             0,
@@ -133,7 +272,7 @@
           ]
         },
         "down": {
-          "texture": "#gold",
+          "texture": "#armor",
           "uv": [
             0,
             0,
@@ -145,18 +284,18 @@
     },
     {
       "from": [
-        4,
-        6,
-        1
+        5,
+        5,
+        0
       ],
       "to": [
-        12,
         11,
-        3
+        8,
+        2
       ],
       "faces": {
         "north": {
-          "texture": "#crystal",
+          "texture": "#aether",
           "uv": [
             0,
             0,
@@ -165,7 +304,7 @@
           ]
         },
         "south": {
-          "texture": "#crystal",
+          "texture": "#aether",
           "uv": [
             0,
             0,
@@ -174,7 +313,7 @@
           ]
         },
         "east": {
-          "texture": "#crystal",
+          "texture": "#aether",
           "uv": [
             0,
             0,
@@ -183,7 +322,7 @@
           ]
         },
         "west": {
-          "texture": "#crystal",
+          "texture": "#aether",
           "uv": [
             0,
             0,
@@ -192,7 +331,7 @@
           ]
         },
         "up": {
-          "texture": "#crystal",
+          "texture": "#aether",
           "uv": [
             0,
             0,
@@ -201,75 +340,7 @@
           ]
         },
         "down": {
-          "texture": "#crystal",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        4,
-        6,
-        13
-      ],
-      "to": [
-        12,
-        11,
-        15
-      ],
-      "faces": {
-        "north": {
-          "texture": "#crystal",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "south": {
-          "texture": "#crystal",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "east": {
-          "texture": "#crystal",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "west": {
-          "texture": "#crystal",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#crystal",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "down": {
-          "texture": "#crystal",
+          "texture": "#aether",
           "uv": [
             0,
             0,

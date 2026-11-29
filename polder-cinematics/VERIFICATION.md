@@ -1,4 +1,4 @@
-> Current release: **1.9.3**, Paper **26.3**, Java **25**, pack format **97.1**.
+> Current release: **1.9.4**, Paper **26.3**, Java **25**, pack format **97.1**.
 > See [the current installation and verification guide](../docs/PAPER-26.3.md).
 > Earlier version details below are historical.
 

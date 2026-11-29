@@ -1,75 +1,69 @@
-> Current release: **1.9.3**, Paper **26.3**, Java **25**, pack format **97.1**.
-> See [the current installation and verification guide](../docs/PAPER-26.3.md).
-> Earlier version details below are historical.
+# Sovereign Arrival 1.9.4 — Paper 26.3 / Java 25
 
-# Sovereign Arrival 1.9.1 — Paper 1.21.11 / Java 21
+Replace only the old PolderCinematics JAR while the lobby is stopped. Keep the
+plugin data directory. After startup, reconnect, accept the server pack and run
+`/joinintro preview`. Minecraft's server entry → Edit → Server Resource Packs:
+Enabled remembers acceptance. Required packs cannot bypass Minecraft's consent.
 
-## Install
+## What changed
 
-1. Stop the lobby normally. Replace only its old PolderCinematics JAR with the
-   new PolderCinematics.jar. Preserve the plugin data folder and all worlds.
-2. Start the lobby. A new `plugins/PolderCinematics/resource-pack.yml` enables
-   automatic pack offers using the verified hosted ZIP. Existing files stay intact.
-3. Join with Minecraft Java 1.21.11, accept the pack, then run `/joinintro preview`.
-   If no route exists, run `/joinintro setup island` in the actual lobby world for
-   the requested 0,65,0 / yaw90 / pitch-1 anchor.
-4. Use `/joinintro mode EVERY_JOIN` for every login or `FIRST_JOIN` for new players.
+The old model textures lived in `textures/model`. The official Minecraft 26.3
+`assets/minecraft/atlases/items.json` loads `textures/item` instead. Models could
+therefore exist and the pack could load while their material appeared purple and
+black. All 13 current custom models now reference atlas-visible item textures.
 
-Minecraft requires consent. Multiplayer → select server → Edit → Server Resource
-Packs: Enabled allows automatic loading on subsequent visits. A plugin cannot
-secretly bypass this. `required: true` disconnects clients if the pack fails,
-is declined or times out. Set false for the native intro fallback.
+Original dark teal armor plates, cloth joints, beveled gold edges and animated
+mint energy share one palette. The player head retains its profile; the articulated
+armor is a visual double, not a full-body copy of the player's skin. Custom feather
+vanes, gate segments, fans, crown and landing ring are rebuilt. Orbiting relics,
+three-dimensional sigils and etched flying fragments replace the generic items,
+text symbols and ground copies for the packed viewer. Those models are private;
+nearby players without this pack are not sent missing-model objects. No real blocks,
+player equipment, health or inventory are changed.
 
-The plugin offers its pack alongside other server packs, supplies its actual
-SHA-1, and waits for matching SUCCESSFULLY_LOADED before starting custom visuals.
-It does not change server.properties. Do not also offer this same ZIP there.
+The old opaque frame is replaced with four original thin-rail frames, animated
+at five changes per second. Glyph height is 48 instead of 64; ascent is 27 instead
+of 25. With vanilla title rendering this is a 25% smaller frame, centered higher,
+with a much thinner border and a transparent center. Four glyph cells per frame
+keep each advance below Minecraft's 32-unit title limit; one wide glyph is filtered
+into a missing-character square. PolderSMP and the player's name use an original
+compact pixel alphabet in gold/mint, positioned below the character. GUI scale and aspect ratio still affect layout;
+this is not a client mod that can anchor artwork to arbitrary viewport edges.
+Four original namespaced audio cues and the custom elytra texture remain included.
+Vanilla supporting particle effects remain available; the pack does not replace
+other plugins' fonts, items, textures or shaders.
 
-## Custom content
+## Delivery and configuration
 
-Ten-part animated ceremonial armor with the player's skin head, independent knees
-and elbows, prone flight, impact crouch and smooth rise. Custom wing vanes, opening
-segmented gate, crystal crown, stone fans and ground ring. Original animated jade,
-gold and crystal textures; namespaced custom elytra texture for the native-body
-option. Screen-fixed top/bottom PolderSMP artwork, letter reveal and crest, plus
-four original sound cues. Existing particles, totem pop and terrain-like debris
-remain. No real terrain or inventory changes.
+`resource-pack.yml`: `enabled`, `url`, `required`, `timeout-seconds` (15–180),
+`custom-hero`. `custom-hero: false` uses the native mannequin with custom elytra.
+`effects.yml`: `sculpture.banners` toggles the frame; existing sculpture/session,
+particle, sound and camera controls continue to apply.
 
-The articulated character is a visual armor double, not full player-skin animation.
-`custom-hero: false` keeps the native mannequin body. GUI scale/aspect ratio affect
-banner framing. No promise of pixel-perfect edges on every client is made.
-The custom models are private to their viewer. Simultaneous solid scenes remain
-bounded by `effects.yml`'s existing sculpture cap; extra players get the base show.
+The plugin adds its pack alongside other packs and waits for the matching
+SUCCESSFULLY_LOADED response. Exact old bundled 1.9.1/1.9.2 URLs are migrated in
+memory. Your file and any custom hosted URL remain intact. A new hash makes the
+client download the new pack instead of reusing old bytes.
 
-## Settings and commands
+`/joinintro pack status` reports state/hash. `/joinintro pack offer` retries.
+`/joinintro reload` validates settings and restores active intros. These controls
+require `polder.intro.admin`. Keep only one PolderCinematics JAR installed.
 
-`resource-pack.yml`: enabled, url, required, timeout-seconds (15..180), custom-hero.
-`/joinintro pack status` reports the pack state/hash. `/joinintro pack offer`
-retries your pack; changing your pack during an intro safely stops it.
-`/joinintro reload` validates configuration and restores active intros.
-All administration requires `polder.intro.admin`; tab completion is included.
+New pack: 117869 bytes; SHA1 `27f5447df6c586fbac342c2e6723e84fbd1f0486`.
+[Immutable hosted ZIP](https://raw.githubusercontent.com/ItzNotMe-Creator/Minecraft.poldersmp/4f6b82163a5b6aa08d8d39ff38151b3083113703/resource-packs/PolderCinematics-1.9.4-Paper26.3.zip).
+Custom hosts must serve the exact exported ZIP from
+`plugins/PolderCinematics/resource-packs/`, since the JAR supplies its SHA1.
 
-Rehost the exact exported ZIP from `plugins/PolderCinematics/resource-packs/` at a
-public direct HTTPS URL, edit url, then reload. The plugin always supplies its
-bundled ZIP's checksum. A different ZIP needs matching rebuilt resources/JAR.
-Never replace an existing server pack's assets blindly; ours uses only poldersmp.
+## Editing and validation
 
-Hosted ZIP (100693 bytes), SHA1 7af5c6700a6d42f24de1643e548f9252ea36dafb:
-https://raw.githubusercontent.com/ItzNotMe-Creator/Minecraft.poldersmp/e366e1b464ef4c2f6fc372a36054222006210027/resource-packs/PolderCinematics-1.9.1.zip
+Editable assets are in `resource-pack/source`; legacy unreferenced artwork is
+retained. `python3 resource-pack/tools/author_sovereign.py` authors the current
+original meshes/materials/frame art (Pillow needed only for authoring).
+`python3 resource-pack/tools/build_pack.py` creates a deterministic ZIP without
+third-party packages. `check_pack.py` checks archive parity, atlas membership,
+texture variables, geometry/UV bounds, animation frames, font layout, equipment
+and audio references. `test_pack.py` injects eight valid/broken scenarios, including
+the old atlas defect. CI runs both checks and the full Maven reactor.
 
-## Recovery provenance and verification limits
-
-The prior workspace was absent on 2026-11-29. GitHub contained only cinematic1.1.
-The exact previously delivered1.8 JAR was recovered from the user's Drive, SHA256
-2b9772a6ae86e505ef863d7cca6336a5908377bc6a16cba8a0c53aa7f11f93de.
-Its own cinematic classes were recovered with Vineflower1.11.2 and Java switch
-scopes repaired. This preserves1.8 behavior instead of rebuilding from1.1.
-Common/Core/Lobby/Velocity code is unchanged. The original1.8 unit tests added
-only in the old workspace were unavailable; current executed tests and native
-checks are listed in BUILD-REPORT.txt without claiming those missing tests ran.
-The original pack assets were recovered from the already published ZIP. Artwork
-is retained; the overlay ascent was corrected for vanilla title baseline.
-
-Native tests use simulated pack responses and inspect server/model/title/sound
-packets. They do not render textures or listen to audio. Final graphical acceptance
-on the owner's spawn remains `/joinintro preview`. The G: drive is not mounted
-in this environment; installation on the real lobby has not been performed.
+See BUILD-REPORT.txt for executed checks and rendering limitations. No production
+Windows server is mounted here; installing into the owner's G: drive is manual.

@@ -9,6 +9,16 @@ import org.bukkit.configuration.file.YamlConfiguration;
 final class IntroConfiguration {
   private IntroConfiguration() {}
 
+  static YamlConfiguration editableCopy(YamlConfiguration source)
+      throws org.bukkit.configuration.InvalidConfigurationException {
+    YamlConfiguration copy = new YamlConfiguration();
+    copy.loadFromString(source.saveToString());
+    // Saving a partial operator file excludes defaults. Keep them available to
+    // the newly generated route immediately, without rewriting them to disk.
+    copy.setDefaults(source.getDefaults());
+    return copy;
+  }
+
   static YamlConfiguration load(File file, InputStream bundled) throws Exception {
     if (bundled == null) throw new IOException("Missing bundled config.yml");
     YamlConfiguration defaults = new YamlConfiguration();

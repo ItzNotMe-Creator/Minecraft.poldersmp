@@ -14,7 +14,7 @@ async function done(){await until(()=>b.game.gameMode==='survival');await sleep(
 async function main(){await new Promise(r=>b.once('spawn',r));b.physicsEnabled=false;await sleep(1500);
  await msg('CELESTIAL SETUP PASS',()=>b.chat('/celestialprobe setup'));await sleep(1150);
  await msg('PACK SETUP PASS',()=>b.chat('/celestialprobe packsetup optional'));await sleep(1150);
- assert.equal(offer.hash,'e8f512b6c4cdae235e7e2d3c7af151a723a136e5');assert.equal(offer.forced,false);
+ assert.equal(offer.hash,'27f5447df6c586fbac342c2e6723e84fbd1f0486');assert.equal(offer.forced,false);
  await cmd('/joinintro preview');await msg('PACK WAIT PASS',()=>b.chat('/celestialprobe packwaiting'));await sleep(1150);
  status(0,crypto.randomUUID());await sleep(250);assert.equal(b.game.gameMode,'survival');status(3);status(4);await sleep(250);assert.equal(b.game.gameMode,'survival');
  await loaded();await until(()=>b.game.gameMode==='spectator');await sleep(600);await msg('CUSTOM MODELS PASS 48',()=>b.chat('/celestialprobe custom'));await sleep(5500);

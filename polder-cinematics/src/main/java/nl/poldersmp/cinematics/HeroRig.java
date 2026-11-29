@@ -45,6 +45,11 @@ final class HeroRig implements AutoCloseable {
   static Vector3f shift(Vector3f origin,Quaternionf q,double x,double y,double z){return q.transform(new Vector3f((float)x,(float)y,(float)z)).add(origin);}
   private static void add(List<Part> list,String name,Vector3f center,float x,float y,float z,Quaternionf q){list.add(new Part(name,center,new Vector3f(x,y,z),q));}
   private static Vector3f segment(List<Part> list,String name,Vector3f joint,Quaternionf q,float length,float width,float depth){add(list,name,shift(joint,q,0,-length/2,0),width,length,depth,q);return shift(joint,q,0,-length,0);}
+  // Item meshes (including the 26.3 player head) face model north (-Z).
+  // Bukkit yaw zero and the reveal camera face the character's local +Z.
+  static Quaternionf modelRotation(Quaternionf root,Quaternionf joint) {
+    return new Quaternionf(root).mul(joint).rotateY((float)Math.PI);
+  }
   void flight(CameraPath.Point p,double sec,double t){draw(pose(sec,t,true,p.pitch()),new Location(anchor.getWorld(),p.x(),p.y(),p.z(),p.yaw(),0));}
   void landing(double sec,double t){draw(pose(sec,t,false,0),anchor);}
   private ItemDisplay create(String model){
@@ -63,7 +68,7 @@ final class HeroRig implements AutoCloseable {
       Location loc=at.clone().add(org.bukkit.util.Vector.fromJOML(root.transform(new Vector3f(part.center))));loc.setYaw(0);loc.setPitch(0);
       if(!loc.getWorld().getWorldBorder().isInside(loc)||!loc.getWorld().isChunkLoaded(loc.getBlockX()>>4,loc.getBlockZ()>>4)){assets.hide(player,d);continue;}
       if(!d.teleport(loc))throw new IllegalStateException("Character teleport refused");
-      Quaternionf rot=new Quaternionf(root).mul(part.rotation);
+      Quaternionf rot=modelRotation(root,part.rotation);
       Vector3f offset=part.model.equals("head")?rot.transform(new Vector3f(0,.25f*part.size.y,0)):new Vector3f();
       d.setInterpolationDelay(0);d.setTransformation(new Transformation(offset,rot,part.size,new Quaternionf()));assets.show(player,d);
     }

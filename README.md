@@ -1,16 +1,21 @@
 # PolderSMP
 
-Five-module Java 21 / Maven project (including standalone PolderCinematics). This repository was empty when cloned; this
-foundation was created with the owner's permission. No previous implementations,
-build reports, or tests were present to preserve.
+Five-module Maven project: Common, Core, Lobby, Cinematics and Velocity.
+The current build targets the owner's Paper 26.3 server. Earlier phase notes below
+are historical; current migration details and outstanding acceptance work are in
+[the Paper 26.3 delivery guide](docs/PAPER-26.3.md).
 
 ## Supported versions
 
-- Minecraft / Paper **1.21.11**, `io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT`.
-- Velocity **3.4.0**, `com.velocitypowered:velocity-api:3.4.0-SNAPSHOT`.
-- JDK **21** (a JRE alone is insufficient), Maven **3.9.11** recommended.
+- Minecraft / Paper **26.3**, `io.papermc.paper:paper-api:26.3.build.237-stable`.
+- Paper plugins require **Java 25**. Use JDK 25 to build the entire reactor.
+- Velocity **3.4.0**, `com.velocitypowered:velocity-api:3.4.0-SNAPSHOT`; Common and
+  Velocity retain Java 21 bytecode compatibility. Do not install Paper JARs there.
+- Maven **3.9.11** recommended.
 - Official API repository: https://repo.papermc.io/repository/maven-public/
-- Maven Central: https://repo.maven.apache.org/maven2/
+- WorldGuard optional API: https://maven.enginehub.org/repo/
+- PlaceholderAPI optional API: https://repo.extendedclip.com/releases/
+- Minecraft 26.3 pack format **97.1**, verified from the official game JAR.
 
 ## Build
 
@@ -33,7 +38,7 @@ an existing Minecraft installation.
 Stop the target server and back up its plugins/data before replacing JARs.
 Place PolderCore on the Paper SMP, PolderLobby on the Paper lobby, and
 PolderVelocity on Velocity. Do not install the common JAR separately.
-Start with Java 21. Each plugin creates `plugins/<plugin>/foundation.properties`
+Start Paper with Java 25. Each plugin creates `plugins/<plugin>/foundation.properties`
 (Velocity uses its lowercase plugin data directory).
 
 | Setting | Default | Meaning |
@@ -51,8 +56,8 @@ for the additions on the gameplay branch.
 
 ## Core commands
 
-`/poldercore info`, `/poldercore reload`, `/poldercore debug` have matching
-`poldercore.info`, `poldercore.reload`, `poldercore.debug` permissions (operator
+`/poldercore info`, `/poldercore version`, `/poldercore reload`, `/poldercore debug` have matching
+`poldercore.info`, `poldercore.version`, `poldercore.reload`, `poldercore.debug` permissions (operator
 by default). Tab completion filters by permission. No arguments shows info.
 Diagnostics show version, server, Java, module and database readiness without
 printing credentials or player records.
@@ -629,3 +634,12 @@ private displays and scene limits remain. See [installation and pack settings](p
 The 2026-11-29 workspace recovery restored1.8 from its exact previously delivered
 JAR because GitHub's cinematic source stopped at1.1. Provenance and current test
 limits are documented in the guide; other project modules were preserved.
+
+## Paper 26.3 expansion and cinematic startup repair
+
+Current additions: legacy cinematic config defaults and full error logging;
+Cinematics 1.9.2 and Core 1.1.0; eight global rankings and persistent kill/weapon
+statistics; original SMP weapon models; additive format-97.1 packs; bundled
+WorldGuard coverage; `%poldercore_king_prefix%` for TAB/LuckTAB with PlaceholderAPI.
+See [installation, pack consent, commands and feature status](docs/PAPER-26.3.md).
+The full supplied requirements are preserved in [SMP-26.3-SPEC.md](docs/SMP-26.3-SPEC.md).

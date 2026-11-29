@@ -950,3 +950,93 @@ Protocol clients simulate pack acceptance and do not render textures/audio.
 GUI scale/aspect ratio affect frame size. Custom armor double does not animate
 full live-player skin. The Windows G: lobby was not mounted/modified. Existing
 SMP/Lobby/Velocity systems and all production worlds/player data remain untouched.
+
+PAPER 26.3 MIGRATION / SMP EXPANSION — 2026-11-29
+Actual supplied server: Paper26.3 build237 (7e88a0d), Java25. Target official
+paper-api coordinate26.3.build.237-stable. Common/Velocity remain release21;
+Paper modules compile release25. All CI workflows now select JDK25. Official
+Paper/Maven Central/EngineHub downloads succeeded with TLS verification and the
+environment proxy/trust store. Mockito5.17/ByteBuddy did not support Java25;
+upgraded Mockito to5.20. No experimental bytecode or insecure repository workaround.
+
+Reproduced supplied cinematic startup symptom on exact disposable Paper237:
+1.9.1 fresh config loads; removing mode yields Intro startup NullPointerException
+and disabled plugin. Root trigger: List.of(...).contains(null). 1.9.2 loads bundled
+missing defaults without rewriting the saved route, validates explicit values with
+field names and logs complete exceptions. A matching error string does not establish
+that this is the only possible cause on the owner's machine; startup stack traces
+are now available for any remaining cause. Legacy config, invalid YAML/settings and
+exact built-in pack URL migration have regression coverage.
+
+Core1.1.0 adds statistics migrationV1 in existing polder.db, idempotent kill records,
+anti-farming streaks, unique weapon-type discoveries and offline UUID/name lookup.
+Eight 54-slot category rankings, player profiles, pagination and chat alternatives.
+Existing bounty/King/event/vault records are read, not replayed. Armor DB is attached
+read-only. Missing modules yield empty rows. Core config.yml and messages defaults
+preserve existing files; version command and vault alias added. WorldGuard7.0.20
+adapter checks entry/PvP/animal damage and full wilderness footprints; team policy
+can no longer stand in for coverage of a land-claim plugin. PlaceholderAPI optional
+King prefix for existing TAB/LuckTAB format; no staff rank/prefix rewriting.
+
+Custom SMP pack: five distinct original 3D weapon models, animated textures and
+GUI crest, editable sources and deterministic generation/validation scripts.
+Canonical item factory identities/serials retained. Models apply after matching
+SUCCESSFULLY_LOADED; native appearance retained for local optional failure. Additive
+pack delivery does not remove another plugin/server.properties pack. Minecraft's
+initial player consent is required. Packs target actual resource format97.1,
+verified in official26.3 server/client version metadata and item/equipment schemas.
+Cinematic42entries100693bytes SHA1 e8f512b6c4cdae235e7e2d3c7af151a723a136e5.
+SMP23entries21968bytes SHA1 4dc550dd8d1359697b4de28eb3f9710c5191d0fa.
+Both public immutable GitHub URLs downloaded and hashes verified:
+commit8b7fb52a45c9afe6d12b4b913fd10e3bd1c79993, branchresource-packs/paper-26.3.
+
+Executed full Maven clean verify and final verify after production changes:
+BUILD SUCCESS. Common11, Core148, Lobby21, Cinematics28 =208 tests;
+zero failures, errors or skips. Velocity compiles/packages; no Velocity tests exist.
+Coverage includes config upgrade/malformed settings, pack correlation/timeouts,
+asset manifests, kills/replays/streak reset, discovery uniqueness/persistence,
+existing-module rankings, absent modules, schema rejection and protection coverage.
+Both Python pack validators pass; source bytes match embedded archives.
+Production JARs contain neither native test probes nor bundled WorldGuard classes.
+
+Native disposable loopback Paper26.3-237/Java25 server: all three Paper plugins
+loaded. Existing economy intentionally remained selected=disabled, balances untouched.
+Core databases and new statistics initialized. Test probe verified all five canonical
+weapon identities/unique serials survive model assignment and native byte serialization.
+Actual trim registry contains18 patterns (including Host and Flow). WorldGuard7.0.20
+with WorldEdit7.4.6 rejected an intersecting footprint, accepted distant wilderness,
+and reflected removal of the temporary test region. Probe emits PAPER26 NATIVE PROBE
+PASS. Fixture is guarded by explicit marker/127.0.0.1/port25582; no blocks changed.
+Test region removed in finally. Probe is source-only outside production compilation.
+Server stopped normally and logs retained. Environment Mojang service discovery/key
+requests logged connection failures; they are unrelated to plugin startup and not
+hidden. No actual player-client camera flight or rendered pack acceptance on26.3:
+available minecraft-data protocol support ends at26.1 despite newer version metadata.
+Prior1.21.11 cinematic protocol results above remain historical, not26.3 evidence.
+
+Final compiled JARs and SHA256:
+PolderCore.jar14782514bytes
+087eb91db506db9d1434a21d1cb35acedc9aefec5afb1ad0f96ec58380854101
+PolderCinematics.jar14553845bytes
+446c1d0167909b584569c7e850fafbb916f46f9319ef8e7d530da6563cad4eb5
+PolderLobby.jar14429573bytes
+e8e81a8d7e585785fbae63748023b4349f039bbf63ee71ae5c5730570714fbc7
+PolderVelocity.jar14331023bytes
+18522032effdb1e1de6a342841e4e802fee911f768a3d403d38e4179f42c5de2
+
+Full user spec saved verbatim as docs/SMP-26.3-SPEC.md. Current install guide,
+feature matrix and exact continuation are docs/PAPER-26.3.md. This coherent delivery
+repairs startup/target support and adds stats/packs/protection; it does not declare
+all earlier phase limitations complete. Remaining: real-client visual/audio and
+multiplayer acceptance, durable legendary serial authority in offline/container
+storage, remaining old-GUI unification/per-ability customization, actual LuckTAB
+format acceptance and any additional land-claim adapters. Windows G: drive is not
+mounted and was not modified. No production worlds, balances, secrets or private
+configs were changed. No new CI result is claimed before checking an actual run.
+
+Final exact-JAR native rerun also passed with PlaceholderAPI2.12.3 installed.
+Its log confirms poldercore expansion registered; null-player King prefix parsed
+without error. /poldercore version/info, /stats UUID and the enabled /joinintro
+command executed. Full native probe passed again. Graceful stop completed; every
+Polder SQLite database in the fixture passed PRAGMA integrity_check. No production
+changes followed this rerun. Logs: paper26-final-pass.log and final26-build2.log.

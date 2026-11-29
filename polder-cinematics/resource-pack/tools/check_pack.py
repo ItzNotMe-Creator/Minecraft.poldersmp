@@ -16,7 +16,7 @@ with zipfile.ZipFile(pack) as archive:
             assert data[:8]==b'\x89PNG\r\n\x1a\n'
             width,height=struct.unpack('>II',data[16:24]);assert 0<width<=2048 and 0<height<=2048
         if name.endswith('.ogg'):assert data[:4]==b'OggS' and b'vorbis' in data[:128]
-    meta=json.loads(archive.read('pack.mcmeta'))['pack'];assert meta['min_format']==[75,0] and meta['max_format']==[75,0]
+    meta=json.loads(archive.read('pack.mcmeta'))['pack'];assert meta['min_format']==[97,1] and meta['max_format']==[97,1]
     for name in ('wing','gate','crown','fan','ring','torso','upper_arm','forearm','thigh','shin'):
         item=json.loads(archive.read(f'assets/poldersmp/items/{name}.json'))
         model=item['model']['model'].split(':',1)[1]

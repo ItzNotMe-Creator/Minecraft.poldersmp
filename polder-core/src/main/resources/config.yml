@@ -1,0 +1,15 @@
+# Core-wide additions. Existing systems retain their enabled switch in their own YAML file.
+statistics:
+  enabled: true
+  gui: true
+  sounds: true
+  # Repeated kills of the same victim within this interval do not award kills/streaks.
+  kill-farming-seconds: 1800
+  title: 'PolderSMP • Hall of Legends'
+resource-pack:
+  enabled: true
+  required: true
+  timeout-seconds: 90
+  # A direct HTTPS URL to the exact exported ZIP. The release default is pinned below.
+  url: 'https://raw.githubusercontent.com/ItzNotMe-Creator/Minecraft.poldersmp/8b7fb52a45c9afe6d12b4b913fd10e3bd1c79993/resource-packs/PolderSMP-Relics-26.3.zip'
+  custom-weapon-models: true

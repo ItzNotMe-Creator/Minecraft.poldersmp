@@ -1,3 +1,7 @@
+> Current release: **1.9.2**, Paper **26.3**, Java **25**, pack format **97.1**.
+> See [the current installation and verification guide](../docs/PAPER-26.3.md).
+> Earlier version details below are historical.
+
 # Celestial Arrival verification
 
 Target: Java 21 / Paper 1.21.11, unchanged server API versions. Plugin metadata:

@@ -110,7 +110,7 @@ public final class PolderCinematics extends JavaPlugin implements Listener, TabE
          Bukkit.getPluginManager().registerEvents(this, this);
          this.store.migrate().whenComplete((v, ex) -> this.main(() -> {
             if (ex != null) {
-               this.getLogger().severe("Intro persistence: " + ex);
+               this.getLogger().log(java.util.logging.Level.SEVERE, "Intro persistence failed", ex);
                Bukkit.getPluginManager().disablePlugin(this);
             } else {
                this.ready = true;
@@ -124,29 +124,13 @@ public final class PolderCinematics extends JavaPlugin implements Listener, TabE
          }));
          this.ticker = Bukkit.getScheduler().runTaskTimer(this, this::tick, 1L, 1L);
       } catch (Exception var2) {
-         this.getLogger().severe("Intro startup: " + var2);
+         this.getLogger().log(java.util.logging.Level.SEVERE, "Intro startup failed. Check the configuration path and cause below; existing files were preserved.", var2);
          Bukkit.getPluginManager().disablePlugin(this);
       }
    }
 
    private YamlConfiguration read() throws Exception {
-      YamlConfiguration y = new YamlConfiguration();
-      y.load(new File(this.getDataFolder(), "config.yml"));
-      if (!List.of("FIRST_JOIN", "EVERY_JOIN", "NETWORK_SESSION").contains(y.getString("mode"))
-         || !List.of("CATMULL_ROM", "LINEAR").contains(y.getString("curve"))
-         || !List.of("SMOOTHSTEP", "LINEAR").contains(y.getString("easing"))
-         || y.getInt("duration-seconds") < 1
-         || y.getInt("duration-seconds") > 120
-         || y.getInt("maximum-chunks") < 1
-         || y.getInt("maximum-chunks") > 64
-         || y.getInt("delay-ticks") < 0
-         || y.getInt("delay-ticks") > 200) {
-         throw new IllegalArgumentException("Invalid intro timing/curve/chunk limits");
-      } else if (y.getMapList("points").size() > 64) {
-         throw new IllegalArgumentException("Max 64 waypoints");
-      } else {
-         return y;
-      }
+      return IntroConfiguration.load(new File(this.getDataFolder(), "config.yml"), this.getResource("config.yml"));
    }
 
    private YamlConfiguration readEffects() throws Exception {

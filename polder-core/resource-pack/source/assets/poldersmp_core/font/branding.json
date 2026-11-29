@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "poldersmp_core:gui/crest.png",
+      "ascent": 12,
+      "height": 16,
+      "chars": [
+        "\uf100"
+      ]
+    }
+  ]
+}

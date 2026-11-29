@@ -194,11 +194,11 @@ final class Vaults implements AutoCloseable {
   }
 
   private boolean guardsAvailable() {
-    boolean protectedServer =
-        loot.config.vaults().getStringList("protection-plugins").stream()
-            .anyMatch(name -> Bukkit.getPluginManager().isPluginEnabled(name));
-    return !protectedServer
-        || !Bukkit.getServicesManager().getRegistrations(VaultProtection.class).isEmpty();
+    var installed = loot.config.vaults().getStringList("protection-plugins").stream()
+        .filter(name -> Bukkit.getPluginManager().getPlugin(name) != null).toList();
+    var covered = Bukkit.getServicesManager().getRegistrations(VaultProtection.class).stream()
+        .map(provider -> provider.getProvider().protectionPlugins()).toList();
+    return nl.poldersmp.core.protection.ProtectionCoverage.complete(installed, covered);
   }
 
   private boolean wilderness(World world, int x, int y, int z) {

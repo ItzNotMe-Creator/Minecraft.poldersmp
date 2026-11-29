@@ -273,10 +273,11 @@ public final class Weapons implements Listener, TabExecutor {
   }
 
   private boolean protectedEnvironment() {
-    if (!Bukkit.getServicesManager().getRegistrations(AbilityGuard.class).isEmpty()) return false;
-    return plugin.getServer().getPluginManager().getPlugin("WorldGuard") != null
-        || plugin.getServer().getPluginManager().getPlugin("GriefPrevention") != null
-        || plugin.getServer().getPluginManager().getPlugin("Towny") != null;
+    var installed = List.of("WorldGuard", "GriefPrevention", "Towny").stream()
+        .filter(name -> Bukkit.getPluginManager().getPlugin(name) != null).toList();
+    var covered = Bukkit.getServicesManager().getRegistrations(AbilityGuard.class).stream()
+        .map(provider -> provider.getProvider().protectionPlugins()).toList();
+    return !nl.poldersmp.core.protection.ProtectionCoverage.complete(installed, covered);
   }
 
   private static final class Menu implements InventoryHolder {

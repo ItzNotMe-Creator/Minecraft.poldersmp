@@ -1,13 +1,17 @@
 name: PolderCore
-version: 1.0.0-SNAPSHOT
+version: 1.1.0-paper26
 main: nl.poldersmp.core.PolderCore
-softdepend: [Vault, LuckPerms]
-api-version: '1.21.11'
+softdepend: [Vault, LuckPerms, WorldGuard, PlaceholderAPI]
+api-version: '26.3'
 description: PolderSMP survival systems
 commands:
   poldercore:
     description: PolderCore administration
-    usage: /poldercore <info|reload|debug>
+    usage: /poldercore <info|version|reload|debug>
+  leaderboard:
+    description: PolderSMP global rankings
+  stats:
+    description: Persistent player statistics
   weapons:
     description: Legendary weapon collection
   weaponinfo:
@@ -35,6 +39,7 @@ commands:
   crateadmin:
     description: Configure crates and registered physical keys
   vaults:
+    aliases: [vault]
     description: Secret vault statistics
   vaultadmin:
     description: Spawn, clean up or configure secret vaults
@@ -61,6 +66,12 @@ commands:
   eco:
     description: Economy administration and reconciliation
 permissions:
+  poldercore.version:
+    default: op
+  polder.statistics.view:
+    default: true
+  polder.statistics.inspect:
+    default: true
   poldercore.info:
     default: op
   poldercore.reload:

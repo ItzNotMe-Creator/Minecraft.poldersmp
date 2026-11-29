@@ -1,3 +1,7 @@
+> Current release: **1.9.2**, Paper **26.3**, Java **25**, pack format **97.1**.
+> See [the current installation and verification guide](../docs/PAPER-26.3.md).
+> Earlier version details below are historical.
+
 # Sovereign Arrival 1.9.1 — Paper 1.21.11 / Java 21
 
 ## Install

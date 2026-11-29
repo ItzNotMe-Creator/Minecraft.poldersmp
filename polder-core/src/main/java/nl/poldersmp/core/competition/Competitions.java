@@ -459,6 +459,8 @@ public final class Competitions implements Listener, TabExecutor, AutoCloseable 
                     }));
   }
 
+  public String kingPrefix(UUID player) { return player.equals(currentKing) ? titlePrefix : ""; }
+
   private void syncTitles() {
     for (Player player : Bukkit.getOnlinePlayers()) {
       boolean should = player.getUniqueId().equals(currentKing);

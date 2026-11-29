@@ -67,7 +67,25 @@ final class PackManager implements Listener, AutoCloseable {
       }
     },20,20);
   }
-  private Options read()throws Exception {var y=new YamlConfiguration();y.load(new File(plugin.getDataFolder(),"resource-pack.yml"));return Options.read(y);}
+  private Options read()throws Exception {
+    var y=new YamlConfiguration();y.load(new File(plugin.getDataFolder(),"resource-pack.yml"));
+    try(var in=plugin.getResource("resource-pack.yml")) {
+      if(in==null)throw new IOException("Missing resource-pack defaults");
+      var defaults=new YamlConfiguration();defaults.load(new InputStreamReader(in,java.nio.charset.StandardCharsets.UTF_8));
+      y.setDefaults(defaults);
+      String old=y.getString("url","");
+      if(builtInLegacyUrl(old)) {
+        y.set("url",defaults.getString("url"));
+        plugin.getLogger().info("Using the Minecraft 26.3 pack URL for the previous bundled pack. Your configuration file is preserved.");
+      }
+    }
+    return Options.read(y);
+  }
+  static boolean builtInLegacyUrl(String url) {
+    return Set.of(
+      "https://raw.githubusercontent.com/ItzNotMe-Creator/Minecraft.poldersmp/e366e1b464ef4c2f6fc372a36054222006210027/resource-packs/PolderCinematics-1.9.1.zip"
+    ).contains(url);
+  }
   boolean loaded(Player p){var s=sessions.get(p.getUniqueId());return options.enabled && s!=null && s.state==1;}
   boolean customHero(){return options.customHero;}
   String describe(Player p){var s=sessions.get(p.getUniqueId());return "Pack enabled="+options.enabled+", required="+options.required+", state="+(s==null?"NOT_OFFERED":s.state==0?"WAITING":s.state==1?"LOADED":"FAILED")+", SHA1="+HexFormat.of().formatHex(hash);}

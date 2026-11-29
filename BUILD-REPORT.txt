@@ -1060,3 +1060,12 @@ Final Core e3477b0c also passed the same Paper26 native probe with WorldGuard,
 WorldEdit and PlaceholderAPI, then stopped gracefully. Post-stop SQLite integrity
 passed for all four databases again; log paper26-release-pass.log. No test probe is
 included in the shipped JARs.
+
+FINAL SOURCE CI RESULT VERIFIED
+Run46275217938 on final production commit1efbdb60df1aa561c46ca6b55a1ad09e575bb133:
+https://github.com/ItzNotMe-Creator/Minecraft.poldersmp/actions/runs/46275217938
+Job141384820021 completed SUCCESS. Decoded logs confirm Common11, Core149,
+Lobby21, Cinematics28:209 tests, zero failures/errors/skips, BUILD SUCCESS.
+Both pack validators, packaging and artifact upload steps succeeded. Downloadable
+PolderSMP-Paper26.3 artifact15315203561; test-results15314844652. This last commit
+only records verified CI evidence; no production code or compiled artifact changed.

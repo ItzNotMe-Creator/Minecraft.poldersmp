@@ -97,3 +97,24 @@ only a tab-completion/help followup after that runtime test and passes34tests.
 The actual resource pack was downloaded and hash checked; texture rendering and
 sound playback are still for graphical acceptance on the real island. See
 RESOURCE-PACK.md and BUILD-REPORT.txt for recovered-source provenance and limits.
+
+## 1.9.4 real Minecraft 26.3 rendering acceptance
+
+Official client/library/assets SHA1s were checked. Minecraft ran at1280×720,
+GUI scale3, in a disposable offline loopback world with the current Paper build.
+Its approved-proxy transport retained HTTPS certificate checks. Both hosted packs
+loaded together. Real captured frames show the corrected front-facing skin head,
+custom armor/wing/landing meshes, slim four-cell HUD and compact original caption.
+The client test caught both oversized-glyph filtering and the backward head before
+release. This is graphical testing, beyond the earlier simulated protocol checks.
+
+The source-only PackVisualProbe (`scripts/build-cinematic-visual-probe.py`) verifies
+all13 model keys appear, max74 entities, zero leftovers and preserved inventory,
+health and gamemode across full playback. Two final runs passed. It refuses an
+unmarked/non-loopback server and never ships inside PolderCinematics.jar.
+
+218 Java tests and8 pack-regression tests passed locally and in
+[GitHub Actions](https://github.com/ItzNotMe-Creator/Minecraft.poldersmp/actions/runs/46280257189).
+The cloud test has no audio device; the supplied preview is silent. This temporary
+platform does not reproduce the owner's spawn. Other client GUI scales, mod packs,
+audio playback and the actual lobby's route still require operator acceptance.

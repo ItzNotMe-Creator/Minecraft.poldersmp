@@ -1179,3 +1179,24 @@ sculptures and segmented HUD. It also exposed the model-north/player-forward
 mismatch: the head showed its back to the front camera. Rig meshes now have a
 local180degree Y correction, keeping joint positions/flight motion unchanged.
 Regression checks cover front-facing orientation at four spawn yaw values.
+
+Final orientation-corrected JAR ran two complete real-client previews successfully:
+PACK VISUAL LIFECYCLE PASS twice, all13 models, max74, zero leftovers and preserved
+inventory/health/gamemode. Captured frames show the player's face toward the front
+camera, visible custom material faces, working segmented frame and compact caption.
+Log: cinematic194-release-native.log. Client log: cinematic194-client-final.log.
+A silent18-second in-game preview is provided separately; its temporary platform
+is a test world, not the owner's spawn. Owner-spawn/other GUI-scale acceptance and
+listening remain operator checks; no claim of testing on the unmounted G: drive.
+
+FINAL SOURCE CI VERIFIED
+Source8d3afd341555bab3a0a4a1655b5942cd418a2582, tree21837efd59a82e577382765ae58b7430ad8591de:
+https://github.com/ItzNotMe-Creator/Minecraft.poldersmp/actions/runs/46280257189
+Job141400578053 completed SUCCESS. Decoded job logs confirm218 Maven tests, zero
+failures/errors/skips, eight Python regression tests, both pack validators,
+Maven BUILD SUCCESS, packaging and upload success. Artifact PolderSMP-Paper26.3
+15317498320; test-results15318171206. Source/assets on smp/paper-26.3-expansion;
+main has not been merged. This final report update changes documentation only.
+
+Disposable server stopped normally after verification; cinematics.db integrity
+check returned ok and the prior numeric-regression fixture was restored.

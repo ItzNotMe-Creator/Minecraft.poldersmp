@@ -1,0 +1,10 @@
+{
+  "layers": {
+    "wings": [
+      {
+        "texture": "poldersmp:wings",
+        "use_player_texture": false
+      }
+    ]
+  }
+}

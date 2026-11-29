@@ -72,6 +72,19 @@ public final class CelestialProbe extends JavaPlugin {
     try {
       Player p = (Player) sender;
       switch (args[0]) {
+        case "packsetup" -> {
+          var y=org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(new java.io.File(intro.getDataFolder(),"resource-pack.yml"));
+          y.set("enabled",!args[1].equals("off"));y.set("required",args[1].equals("required"));y.set("timeout-seconds",15);y.save(new java.io.File(intro.getDataFolder(),"resource-pack.yml"));
+          var manager=field(intro,"packs");var method=manager.getClass().getDeclaredMethod("reload");method.setAccessible(true);method.invoke(manager);sender.sendMessage("PACK SETUP PASS");
+        }
+        case "packwaiting" -> {check(playing(p)&&owned(p)==0&&p.getGameMode()==GameMode.SURVIVAL,"Premature visuals");sender.sendMessage("PACK WAIT PASS");}
+        case "custom" -> {
+          check(playing(p)&&p.getGameMode()==GameMode.SPECTATOR,"Not spectating");
+          long models=p.getWorld().getEntities().stream().filter(e->e instanceof ItemDisplay d && d.getItemStack().hasItemMeta() && d.getItemStack().getItemMeta().hasItemModel()).count();
+          check(models>30,"Custom models missing: "+models);check(owned(p)==48||owned(p)==74,"Custom count: "+owned(p));
+          intact(p);sender.sendMessage("CUSTOM MODELS PASS "+owned(p));
+        }
+
         case "setup" -> {
           p.addAttachment(this, "polder.intro.admin", true);
           World w = p.getWorld();

@@ -895,3 +895,58 @@ checksums. PR8: https://github.com/ItzNotMe-Creator/Minecraft.poldersmp/pull/8
 The final follow-up changes verification docs and test packet observation only;
 no further production changes were made after the tested code commit. Visual
 acceptance on the actual island remains the documented operator preview task.
+
+SOVEREIGN1.9.1 — 2026-11-29
+The resumed environment had no prior workspace. Recovered GitHub cinematic1.1
+and the exact previously delivered1.8 JAR from the user's Drive; SHA256
+2b9772a6ae86e505ef863d7cca6336a5908377bc6a16cba8a0c53aa7f11f93de.
+Recovered its own cinematic Java classes with Vineflower1.11.2, repaired switch
+scopes, and retained1.8 route/landing/recovery logic. No other module source was
+changed. Older unpushed tests were unavailable: this report does not count them.
+
+Added bundled/hosted namespaced resource-pack delivery, matching-success gating,
+required/optional handling, monotonic timeout, reoffer/discard/quit/reload cleanup,
+private custom item models, original animated textures, ten-part jointed armor
+with the player's head, screen-fixed bitmap artwork and four original cues.
+Preserved native fallback, bounded sculpture sessions, inventory/world safety.
+Custom hero=false retains native mannequin with namespaced elytra equipment.
+Commands /joinintro pack status|offer, admin permission and tab completion.
+Existing configuration is retained. The new resource-pack.yml defaults to a
+verified public HTTPS URL at immutable commit e366e1b464ef4c2f6fc372a36054222006210027.
+Pack100693bytes, SHA1 7af5c6700a6d42f24de1643e548f9252ea36dafb.
+Source art recovered from previously hosted originalpack; title frame ascent25
+accounts for vanilla title baseline. Source and bundledZIP match all42entries.
+
+Executed Maven targeted clean verify: SUCCESS, common11 + cinematics23 =34 tests,
+zero failures/errors/skips. Pack tests cover UUID status correlation, failure/
+timeout terminal state, validated settings, finite/continuous rig, archivehash/
+model names/no vanilla overrides. Separate pack-check validates42 exact source
+entries, JSON, PNG headers, Vorbis headers, item-model references and format75.0.
+Maven official downloads succeeded after environment proxy/trust setup. The
+environment runtime reportedJava21 but its compiler rejected release21; installed
+official Temurin21.0.13.1 JDK and Maven3.9.11. No TLS bypass/substitute API.
+A Python request for official Paper binary got403; curl to the identical official
+URL returned200 and SHA256 matched API. No claim about original historical403.
+
+Disposable loopback Paper1.21.11 build132 loaded1.9.1. Native protocol suite PASS:
+wrong UUID/ACCEPTED/DOWNLOADED do not start visuals, matching success does;
+48flight/74landing owned entities, custom item model metadata, title/sound packets,
+complete cleanup, original inventory/health/border/journal intact; active discard,
+optional refusal/nativefallback/skip, skip whilewaiting, required refusaldisconnect.
+Observed170custom title packets,13custom sound packets. Separate PASS for custom
+flight disconnect/rejoin and unsafe-floor fail-closed recovery after repair.
+Paper stopped normally. SQLite integrity and pending journal checked after stop.
+Offline fixture logged profile/key-lookup failures, moved-too-quickly warnings
+and initial flat-world default-layer warnings; these are retained, not suppressed.
+
+Final JAR after tab-completion/help-only followup passed all34tests again.
+Artifact14550234bytes SHA256:
+d101da924277813fe46752ca76746ad124c8ef9753b1e4dfca17494c98d39e40
+ResourceZIP embedded; test probe excluded. Standalone packaging succeeded.
+CI workflow packages JAR/pack and runs validation; no new CI success claimed.
+
+Graphical client acceptance on the real island remains /joinintro preview.
+Protocol clients simulate pack acceptance and do not render textures/audio.
+GUI scale/aspect ratio affect frame size. Custom armor double does not animate
+full live-player skin. The Windows G: lobby was not mounted/modified. Existing
+SMP/Lobby/Velocity systems and all production worlds/player data remain untouched.

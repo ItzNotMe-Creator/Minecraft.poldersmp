@@ -128,3 +128,9 @@ From the repository root: `mvn -B -pl polder-cinematics -am clean verify`, then
 `python scripts/package-cinematics.py`. Output: a standalone JAR, single-plugin
 installation ZIP and SHA-256 checksums under dist/cinematics. The cinematics
 workflow builds this target on Linux and Windows and uploads only this plugin.
+
+## Version1.9.1
+
+Read [RESOURCE-PACK.md](RESOURCE-PACK.md) for the automatic hosted pack, required
+client consent, native fallback, custom armor double, and installation steps.
+Keep the existing configuration/database folder when replacing the JAR.

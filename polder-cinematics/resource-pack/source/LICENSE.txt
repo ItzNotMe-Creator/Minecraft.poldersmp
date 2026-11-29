@@ -1,0 +1,6 @@
+PolderSMP Sovereign Arrival resource pack
+Original project-created models, pixel artwork, textures and synthesized sounds.
+No Minecraft textures, third-party fonts, third-party models or recorded music
+are redistributed in this pack. Use and modification are permitted as part of
+PolderSMP and its server deployment. Minecraft is a trademark of Mojang/Microsoft;
+this pack is not an official Minecraft product.

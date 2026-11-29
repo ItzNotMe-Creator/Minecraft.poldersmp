@@ -1,5 +1,5 @@
 name: PolderCinematics
-version: 1.1.0-celestial
+version: 1.9.1-sovereign
 main: nl.poldersmp.cinematics.PolderCinematics
 api-version: '1.21.11'
 commands:

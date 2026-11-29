@@ -617,3 +617,15 @@ Read [the focused setup guide](polder-cinematics/SETUP.md) and
 Build only this plugin with `mvn -B -pl polder-cinematics -am clean verify`, then
 `python scripts/package-cinematics.py`. The cinematics workflow uploads a single
 plugin JAR, single-plugin ZIP and checksums for Linux and Windows.
+
+## Sovereign Arrival 1.9.1 resource-pack upgrade
+
+The independent cinematic plugin now includes automatically offered custom assets:
+animated modeled wings and relics, an articulated armor double with the player's
+head, original PolderSMP banner artwork and sound cues. Pack success gates the
+intro; required/optional behavior is configurable. Original player restoration,
+private displays and scene limits remain. See [installation and pack settings](polder-cinematics/RESOURCE-PACK.md).
+
+The 2026-11-29 workspace recovery restored1.8 from its exact previously delivered
+JAR because GitHub's cinematic source stopped at1.1. Provenance and current test
+limits are documented in the guide; other project modules were preserved.

@@ -1,0 +1,6 @@
+# Hosted original pack; added alongside existing server packs. Minecraft asks for consent.
+enabled: true
+url: 'https://raw.githubusercontent.com/ItzNotMe-Creator/Minecraft.poldersmp/e366e1b464ef4c2f6fc372a36054222006210027/resource-packs/PolderCinematics-1.9.1.zip'
+required: true
+timeout-seconds: 90
+custom-hero: true

@@ -56,3 +56,25 @@ themes:
     secondary: '#55ddff'
     accent: '#f0f6ff'
     crystal: ECHO_SHARD
+
+# Hero Reveal: existing recorded route/spawn and player data remain intact.
+# Native Paper 1.21.11 player-skin mannequin, no NPC/packet dependency.
+hero:
+  enabled: true
+  # Visual elytra dive; does not change your inventory.
+  dive-enabled: true
+  total-seconds: 15
+  landing-seconds: 6
+  # Short impact only; 0 disables camera shake.
+  shake-strength: 0.12
+  # Temporary block displays; never removes or drops actual ground blocks.
+  fragments: 12
+
+# Native 3D display models and camera-following banner panels; no mandatory pack.
+sculpture:
+  enabled: true
+  banners: true
+  maximum-sessions: 2
+  update-ticks: 2
+  top: '<dark_gray>━━━━━━</dark_gray> <gradient:#ffd166:#39efbe><bold>POLDERSMP</bold></gradient> <dark_gray>━━━━━━</dark_gray>'
+  bottom: '<gold>◆</gold> <white>Your world. Your story.</white> <gold>◆</gold>'

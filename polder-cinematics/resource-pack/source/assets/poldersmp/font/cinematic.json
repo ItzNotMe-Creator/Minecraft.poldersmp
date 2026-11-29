@@ -1,0 +1,44 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "poldersmp:font/crest.png",
+      "height": 24,
+      "ascent": 20,
+      "chars": [
+        "\ue001"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "poldersmp:font/top.png",
+      "height": 14,
+      "ascent": 12,
+      "chars": [
+        "\ue002"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "poldersmp:font/bottom.png",
+      "height": 14,
+      "ascent": 12,
+      "chars": [
+        "\ue003"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "poldersmp:font/overlay.png",
+      "height": 64,
+      "ascent": 25,
+      "chars": [
+        "\ue004"
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

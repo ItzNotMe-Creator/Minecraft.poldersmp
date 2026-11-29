@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "poldersmp:font/overlay.png",
+      "height": 64,
+      "ascent": 25,
+      "chars": [
+        "\ue004"
+      ]
+    }
+  ]
+}

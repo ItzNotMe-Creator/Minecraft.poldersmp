@@ -1,0 +1,34 @@
+{
+  "cinematic.launch": {
+    "sounds": [
+      {
+        "name": "poldersmp:cinematic/launch",
+        "stream": false
+      }
+    ]
+  },
+  "cinematic.gate": {
+    "sounds": [
+      {
+        "name": "poldersmp:cinematic/gate",
+        "stream": false
+      }
+    ]
+  },
+  "cinematic.impact": {
+    "sounds": [
+      {
+        "name": "poldersmp:cinematic/impact",
+        "stream": false
+      }
+    ]
+  },
+  "cinematic.reveal": {
+    "sounds": [
+      {
+        "name": "poldersmp:cinematic/reveal",
+        "stream": false
+      }
+    ]
+  }
+}

@@ -83,3 +83,13 @@ only the cinematic plugin, single-plugin installation ZIP and checksums.
 Review: https://github.com/ItzNotMe-Creator/Minecraft.poldersmp/pull/8 (draft for
 actual-island visual acceptance). The final follow-up changes only test packet
 observation and verification documentation, not production code.
+
+## Sovereign1.9.1 recovery build, 2026-11-29
+
+34 Maven tests passed. Native pack-client and pack-recovery fixtures passed custom
+flight/landing, confirmation gating, refusal/discard/skip, original state and
+journal cleanup, disconnect and unsafe-floor recovery. The final build includes
+only a tab-completion/help followup after that runtime test and passes34tests.
+The actual resource pack was downloaded and hash checked; texture rendering and
+sound playback are still for graphical acceptance on the real island. See
+RESOURCE-PACK.md and BUILD-REPORT.txt for recovered-source provenance and limits.

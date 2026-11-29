@@ -1,35 +1,40 @@
 package nl.poldersmp.cinematics;
 
-/** Counts both packet fan-out and particle quantities; one dense burst cannot evade the cap. */
 public final class EffectBudget {
-  private final int packetLimit, particleLimit;
-  private int packets, particles;
+   private final int packetLimit;
+   private final int particleLimit;
+   private int packets;
+   private int particles;
 
-  public EffectBudget(int packets, int particles) {
-    if (packets < 1 || particles < packets)
-      throw new IllegalArgumentException("Invalid effect budget");
-    packetLimit = packets;
-    particleLimit = particles;
-  }
+   public EffectBudget(int packets, int particles) {
+      if (packets >= 1 && particles >= packets) {
+         this.packetLimit = packets;
+         this.particleLimit = particles;
+      } else {
+         throw new IllegalArgumentException("Invalid effect budget");
+      }
+   }
 
-  public void reset() {
-    packets = 0;
-    particles = 0;
-  }
+   public void reset() {
+      this.packets = 0;
+      this.particles = 0;
+   }
 
-  public boolean take(int quantity) {
-    if (quantity < 1 || packets >= packetLimit || quantity > particleLimit - particles)
-      return false;
-    packets++;
-    particles += quantity;
-    return true;
-  }
+   public boolean take(int quantity) {
+      if (quantity >= 1 && this.packets < this.packetLimit && quantity <= this.particleLimit - this.particles) {
+         this.packets++;
+         this.particles += quantity;
+         return true;
+      } else {
+         return false;
+      }
+   }
 
-  public int remainingPackets() {
-    return packetLimit - packets;
-  }
+   public int remainingPackets() {
+      return this.packetLimit - this.packets;
+   }
 
-  public int particles() {
-    return particles;
-  }
+   public int particles() {
+      return this.particles;
+   }
 }

@@ -20,6 +20,29 @@ class StatisticsTest {
   }
 
   @Test
+  void profileMenuChecksInspectPermissionBeforeLoadingAnotherPlayersData() throws Exception {
+    var statistics =
+        org.mockito.Mockito.mock(Statistics.class, org.mockito.Mockito.CALLS_REAL_METHODS);
+    var player = org.mockito.Mockito.mock(org.bukkit.entity.Player.class);
+    org.mockito.Mockito.when(player.isOnline()).thenReturn(true);
+    org.mockito.Mockito.when(player.getUniqueId()).thenReturn(UUID.randomUUID());
+    org.mockito.Mockito.when(player.hasPermission("polder.statistics.inspect")).thenReturn(false);
+    var messages = new org.bukkit.configuration.file.YamlConfiguration();
+    messages.set("statistics-inspect-denied", "Profile access denied");
+    var field = Statistics.class.getDeclaredField("messages");
+    field.setAccessible(true);
+    field.set(statistics, messages);
+    var profile =
+        Statistics.class.getDeclaredMethod(
+            "profile", org.bukkit.command.CommandSender.class, UUID.class);
+    profile.setAccessible(true);
+    profile.invoke(statistics, player, UUID.randomUUID());
+    org.mockito.Mockito.verify(player).sendMessage("Profile access denied");
+    org.mockito.Mockito.verify(player, org.mockito.Mockito.never())
+        .openInventory(org.mockito.ArgumentMatchers.any(org.bukkit.inventory.Inventory.class));
+  }
+
+  @Test
   void replayedKillAndRepeatedVictimCannotFarmStreakAndDeathResetsIt() {
     UUID killer = UUID.randomUUID(),
         victim = UUID.randomUUID(),

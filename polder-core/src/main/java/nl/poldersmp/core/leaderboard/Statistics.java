@@ -294,7 +294,13 @@ public final class Statistics implements Listener, TabExecutor, AutoCloseable {
   }
 
   private void profile(CommandSender sender, UUID id) {
-    if (sender instanceof Player player && !player.isOnline()) return;
+    if (sender instanceof Player player) {
+      if (!player.isOnline()) return;
+      if (!player.getUniqueId().equals(id) && !player.hasPermission("polder.statistics.inspect")) {
+        player.sendMessage(messages.getString("statistics-inspect-denied"));
+        return;
+      }
+    }
     Menu m =
         sender instanceof Player p && config.getBoolean("statistics.gui")
             ? menu(p, "PolderSMP • Player statistics")

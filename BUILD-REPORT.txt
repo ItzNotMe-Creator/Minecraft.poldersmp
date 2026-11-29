@@ -1014,7 +1014,7 @@ hidden. No actual player-client camera flight or rendered pack acceptance on26.3
 available minecraft-data protocol support ends at26.1 despite newer version metadata.
 Prior1.21.11 cinematic protocol results above remain historical, not26.3 evidence.
 
-Final compiled JARs and SHA256:
+Initial compiled JARs and SHA256 (Core superseded by permission correction below):
 PolderCore.jar14782514bytes
 087eb91db506db9d1434a21d1cb35acedc9aefec5afb1ad0f96ec58380854101
 PolderCinematics.jar14553845bytes
@@ -1038,5 +1038,25 @@ Final exact-JAR native rerun also passed with PlaceholderAPI2.12.3 installed.
 Its log confirms poldercore expansion registered; null-player King prefix parsed
 without error. /poldercore version/info, /stats UUID and the enabled /joinintro
 command executed. Full native probe passed again. Graceful stop completed; every
-Polder SQLite database in the fixture passed PRAGMA integrity_check. No production
-changes followed this rerun. Logs: paper26-final-pass.log and final26-build2.log.
+Polder SQLite database in the fixture passed PRAGMA integrity_check. The subsequent profile-permission correction is recorded below.
+Logs: paper26-final-pass.log and final26-build2.log.
+
+FINAL PERMISSION REVIEW AND ACTUAL GITHUB CI
+Leaderboard profile clicks now check polder.statistics.inspect centrally, just like
+/stats <player>; own profiles remain available with view permission. Added regression
+coverage ensuring denial precedes inventory opening/data access. Full reactor verify
+executed again: SUCCESS, Common11+Core149+Lobby21+Cinematics28=209 tests, no failures,
+errors or skips. Final Core14782577bytes SHA256:
+e3477b0c417f24e6fca7f0e60ccd6a2be8b8f03dce0a081ec383c5549ba7dbdf
+Other JAR bytes/hashes above are unchanged. Log: release26-build.log.
+
+Actual GitHub Actions run46274785340 on commitc0bf564bb60c35c7d9dc2e593ea886d787360495
+passed: https://github.com/ItzNotMe-Creator/Minecraft.poldersmp/actions/runs/46274785340
+Read job141383474040's decoded logs:208 tests passed, both pack validators passed,
+full Maven BUILD SUCCESS, packaging and artifact uploads succeeded. Artifact
+PolderSMP-Paper26.3 id15315267991, test-results id15315352642. This run precedes the
+small final profile-permission fix; final source triggers its own build.
+Final Core e3477b0c also passed the same Paper26 native probe with WorldGuard,
+WorldEdit and PlaceholderAPI, then stopped gracefully. Post-stop SQLite integrity
+passed for all four databases again; log paper26-release-pass.log. No test probe is
+included in the shipped JARs.

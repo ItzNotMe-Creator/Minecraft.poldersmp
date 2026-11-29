@@ -1069,3 +1069,50 @@ Lobby21, Cinematics28:209 tests, zero failures/errors/skips, BUILD SUCCESS.
 Both pack validators, packaging and artifact upload steps succeeded. Downloadable
 PolderSMP-Paper26.3 artifact15315203561; test-results15314844652. This last commit
 only records verified CI evidence; no production code or compiled artifact changed.
+
+CINEMATICS1.9.3 — NUMERIC CONFIGURATION COMPATIBILITY — 2026-11-29
+Follow-up owner log: Paper26.3-237/Java25 loads Cinematics1.9.2 but disables it
+because config.yml duration-seconds fails the new integer-only validator. The
+actual setting value is not printed in that log. Reproduced the exact exception
+on the same disposable Paper build using duration-seconds16.5; 1.9.2 rejects even
+16.0 despite the animation consuming a double. This strict check was a regression
+introduced by1.9.2, not evidence that Paper or Java is broken.
+
+1.9.3 accepts finite numeric durations1..120, including fractional and quoted
+numeric values. Normalization occurs in memory, with no file rewrite during load.
+Tick/chunk settings accept whole-valued numerical encodings (30,30.0,"30.0") and
+still reject fractions/out-of-range values. /joinintro duration uses the same
+bounded finite-number validation; decimal command values survive save/restart.
+Invalid words, booleans, containers, NaN/infinity and out-of-range durations still
+fail clearly, with a valid decimal example. Saved routes/spawns remain intact.
+No Core/Lobby/Velocity gameplay code or resource-pack bytes changed.
+
+Executed full Maven clean verify on JDK25: SUCCESS. Common11, Core149, Lobby21,
+Cinematics32=213 tests; zero failures/errors/skips. Four new regression tests cover
+legacy encodings, exact fractional durations, tick/chunk integer requirements,
+malformed/non-finite/out-of-range values and command-value save/restart round trips.
+Bundled pack validator passes42 exact entries; pack SHA1 remains
+ e8f512b6c4cdae235e7e2d3c7af151a723a136e5.
+Standalone packaging succeeds; production JAR excludes all native test probes.
+New JAR14554549bytes SHA256:
+edc78bc8f72f1219ca96b41a6eedd62c20839dba04097e7bffcb0d9fc0721670
+Maven log: cinematic193-build.log. Old-JAR reproduction: cinematic193-before.log.
+
+Native test uses the existing explicitly marked loopback-only disposable server.
+The same fixture config (duration16.5, quoted ticks30.0, chunks32.0, two waypoints
+and saved spawn0,65,0/yaw90) now loads1.9.3 with SQLite ready. A dedicated source-only
+ConfigurationProbe asserts startup and reload values and compares the config bytes;
+it emits CINEMATIC DECIMAL CONFIG PASS. Existing native Paper26 probe passes too.
+Fixture configuration SHA256 remains
+922b1161a9f70a3908c27bfb7bed4e205b76f851e0e50a1a9513c1daa27f9cca.
+First success log: cinematic193-first-pass.log. The owner's actual configuration
+was not uploaded; no claim is made about an unseen out-of-range/malformed value.
+No live Windows server files, route data or bridge credentials were changed.
+PolderSMPControl's separate invalid-node/token message needs its own configuration.
+Actual Minecraft26.3 client rendering/multiplayer acceptance remains pending as
+previously recorded; this fix targets configuration loading and startup.
+A second normal server startup with the identical files again passed both native
+probes, including duration/reload/waypoint preservation. /joinintro reached its
+normal player-only handler instead of disabled-plugin error. Stopped gracefully;
+cinematic SQLite integrity passed and config hash stayed identical. Final native
+restart log: cinematic193-restart-pass.log. No additional production changes followed.

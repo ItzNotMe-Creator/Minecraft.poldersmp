@@ -643,3 +643,12 @@ statistics; original SMP weapon models; additive format-97.1 packs; bundled
 WorldGuard coverage; `%poldercore_king_prefix%` for TAB/LuckTAB with PlaceholderAPI.
 See [installation, pack consent, commands and feature status](docs/PAPER-26.3.md).
 The full supplied requirements are preserved in [SMP-26.3-SPEC.md](docs/SMP-26.3-SPEC.md).
+
+### Cinematics 1.9.3 numeric configuration compatibility
+
+The 1.9.2 loader incorrectly rejected `duration-seconds: 16.0` and `16.5`.
+Version 1.9.3 accepts finite durations from 1 to 120, including quoted numeric
+values, without truncating fractional seconds. `/joinintro duration 16.5` uses
+the same validation. Whole-valued tick/chunk settings such as `30.0` load too;
+fractions are still rejected where an integer is required. Loading preserves the
+existing file and route. See [the installation guide](docs/PAPER-26.3.md).

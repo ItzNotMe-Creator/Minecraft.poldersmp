@@ -1124,7 +1124,8 @@ public final class PolderCinematics extends JavaPlugin implements Listener, TabE
 
                      throw new IllegalArgumentException("FIRST_JOIN, EVERY_JOIN or NETWORK_SESSION");
                   case "duration":
-                     int seconds = Integer.parseInt(a[1]);
+                     if (a.length != 2) throw new IllegalArgumentException("Usage: /joinintro duration <1..120 seconds; decimals allowed>");
+                     double seconds = IntroConfiguration.durationSeconds(a[1]);
                      if (seconds >= 1 && seconds <= 120) {
                         this.config.set("duration-seconds", seconds);
                         this.config.save(new File(this.getDataFolder(), "config.yml"));

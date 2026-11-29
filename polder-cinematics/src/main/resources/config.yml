@@ -2,6 +2,7 @@ enabled: true
 # FIRST_JOIN / EVERY_JOIN / NETWORK_SESSION. Missing session provider uses FIRST_JOIN.
 mode: FIRST_JOIN
 delay-ticks: 30
+# 1..120 seconds. Decimal durations such as 16.5 are supported.
 duration-seconds: 16
 curve: CATMULL_ROM
 easing: SMOOTHSTEP

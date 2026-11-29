@@ -21,7 +21,7 @@ final class IntroConfiguration {
     choice(y, "mode", List.of("FIRST_JOIN", "EVERY_JOIN", "NETWORK_SESSION"));
     choice(y, "curve", List.of("CATMULL_ROM", "LINEAR"));
     choice(y, "easing", List.of("SMOOTHSTEP", "LINEAR"));
-    integer(y, "duration-seconds", 1, 120);
+    y.set("duration-seconds", durationSeconds(y.get("duration-seconds")));
     integer(y, "maximum-chunks", 1, 64);
     integer(y, "delay-ticks", 0, 200);
     for (String key : List.of("enabled", "sounds", "particles", "skip-marks-seen"))
@@ -40,8 +40,32 @@ final class IntroConfiguration {
   }
 
   private static void integer(YamlConfiguration y, String key, int min, int max) {
-    if (!y.isInt(key) || y.getInt(key) < min || y.getInt(key) > max)
-      throw invalid(key, "an integer from " + min + " to " + max);
+    String expected = "a whole number from " + min + " to " + max;
+    double value = number(y.get(key), key, min, max, expected);
+    if (value != Math.rint(value)) throw invalid(key, expected);
+    y.set(key, (int) value);
+  }
+
+  static double durationSeconds(Object raw) {
+    return number(
+        raw, "duration-seconds", 1, 120, "a finite number from 1 to 120 (for example, 16 or 16.5)");
+  }
+
+  private static double number(Object raw, String key, int min, int max, String expected) {
+    double value;
+    if (raw instanceof Number n) {
+      value = n.doubleValue();
+    } else if (raw instanceof String text) {
+      try {
+        value = Double.parseDouble(text.trim());
+      } catch (NumberFormatException e) {
+        throw invalid(key, expected);
+      }
+    } else {
+      throw invalid(key, expected);
+    }
+    if (!Double.isFinite(value) || value < min || value > max) throw invalid(key, expected);
+    return value;
   }
 
   private static IllegalArgumentException invalid(String key, String expected) {

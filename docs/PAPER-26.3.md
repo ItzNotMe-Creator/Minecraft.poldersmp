@@ -3,7 +3,7 @@
 ## Install the cinematic repair
 
 1. Stop the lobby normally. Keep a copy of the existing JAR and `plugins/PolderCinematics` folder.
-2. Replace the old PolderCinematics JAR with **PolderCinematics.jar 1.9.2-sovereign** in `Lobby/plugins`. Keep one version of that plugin installed.
+2. Replace the old PolderCinematics JAR with **PolderCinematics.jar 1.9.3-sovereign** in `Lobby/plugins`. Keep one version of that plugin installed.
 3. Keep `config.yml`, `effects.yml`, the recovery database, and your recorded route. Do not delete them to repair this error.
 4. Start the existing Paper **26.3 / Java 25** lobby. The plugin supplies missing old settings in memory. It does not rewrite the route.
 5. Join with Minecraft 26.3 and accept the resource pack. Run `/joinintro pack status`, then `/joinintro preview`.
@@ -14,6 +14,21 @@ That does not prove the exact source on your PC. The identical symptom was repro
 on build 237 by removing `mode` from the old config: Java's immutable list rejects
 `contains(null)`. The new loader fixes that trigger and logs other causes fully.
 Fresh 1.9.1 defaults loaded on the same server; version difference alone was not the cause.
+
+A follow-up startup log exposed an overly strict numeric check in 1.9.2:
+`duration-seconds` was required to be an integer, although the animation accepts
+fractional seconds. Version 1.9.3 accepts numbers such as `16`, `16.0`, `16.5`,
+and quoted numeric values, within the original 1..120 second limits. Tick/chunk
+limits accept whole-valued encodings like `30.0`, but not fractional counts.
+No existing file is rewritten during loading. `/joinintro duration 16.5` and
+a subsequent restart retain the decimal value. Invalid, non-finite or out-of-range
+values still produce a clear error rather than silently replacing operator choices.
+
+The follow-up log does not include the actual value of your duration setting.
+If its value is outside 1..120 or contains words, set **only** that setting to
+`duration-seconds: 16` while the lobby is stopped. Keep the spawn and waypoints.
+The separate PolderSMPControl node/token error is unrelated and requires its own
+valid bridge configuration; this update does not alter private bridge credentials.
 
 `G:\Documenten\Poldersmp\Lobby\plugins` is not mounted in this workspace. These
 files were built and tested in a disposable server, not installed on that drive.

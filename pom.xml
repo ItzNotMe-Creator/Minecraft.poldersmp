@@ -13,6 +13,8 @@
     <module>polder-lobby</module>
     <module>polder-cinematics</module>
     <module>polder-velocity</module>
+    <module>network/PolderLinkProxy</module>
+    <module>network/PolderLinkLobby</module>
   </modules>
 
 

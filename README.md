@@ -665,3 +665,7 @@ New resource-graph tests reproduce the old purple/black texture defect and check
 animation frames, missing references and HUD dimensions.
 The custom rig now aligns its face and chest with the front camera. Real client
 verification details and limitations are recorded in BUILD-REPORT.txt.
+
+## Windows deployment and network adapter
+
+Build the reactor with JDK 25, then run `python scripts/usb_package.py`. The Windows deployment pack includes the same-host PolderLink proxy and lobby adapters. See usb/README.txt for installation, permissions, the gate, client-brand reporting, backup and restore. Existing service plugins and local settings take priority during installation.

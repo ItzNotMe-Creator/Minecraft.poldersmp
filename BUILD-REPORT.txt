@@ -1200,3 +1200,6 @@ main has not been merged. This final report update changes documentation only.
 
 Disposable server stopped normally after verification; cinematics.db integrity
 check returned ok and the prior numeric-regression fixture was restored.
+
+December 5 network integration and USB staging
+Added same-host trusted lobby transfers and read-only profiles, retained the production gate, and added Windows USB installation, backup and verification. Build and live acceptance results belong to the corresponding workflow and local approval requests.

@@ -18,6 +18,7 @@ jobs:
       - run: python3 polder-core/resource-pack/tools/check_pack.py
       - run: mvn -B -U clean verify
       - run: python3 scripts/package.py
+      - run: python3 scripts/usb_package.py
       - uses: actions/upload-artifact@v4
         with:
           name: PolderSMP-Paper26.3
@@ -28,3 +29,32 @@ jobs:
         with:
           name: test-results
           path: '**/target/surefire-reports/*'
+
+  windows-usb:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: PolderSMP-Paper26.3
+      - shell: powershell
+        run: |
+          Expand-Archive PolderSMP-Windows-USB.zip usb
+          $dest = "$env:RUNNER_TEMP\Polder Test Network"
+          $backup = "$env:RUNNER_TEMP\polder-backup.zip"
+          $restore = "$env:RUNNER_TEMP\Polder Restored"
+          & ./usb/INSTALL.bat "$dest"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $before = (Get-FileHash "$dest/Velocity/forwarding.secret").Hash
+          & ./usb/INSTALL.bat "$dest"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash "$dest/Velocity/forwarding.secret").Hash -ne $before) { throw 'Secret changed' }
+          & ./usb/VERIFY.bat "$dest"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & ./usb/BACKUP.bat "$dest" "$backup"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & ./usb/RESTORE.bat "$restore" "$backup"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & ./usb/VERIFY.bat "$restore"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+

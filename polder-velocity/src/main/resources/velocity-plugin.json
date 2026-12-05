@@ -1,0 +1,9 @@
+{
+  "id": "poldervelocity",
+  "name": "PolderVelocity",
+  "main": "nl.poldersmp.velocity.PolderVelocity",
+  "version": "1.0.0-SNAPSHOT",
+  "authors": [
+    "PolderSMP"
+  ]
+}

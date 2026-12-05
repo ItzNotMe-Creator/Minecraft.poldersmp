@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
+from io import BytesIO
 
 root = Path(__file__).resolve().parents[1]
 dist = root / 'dist'
@@ -20,6 +21,12 @@ with ZipFile(dist / 'PolderSMP-Windows-USB.zip', 'w', ZIP_DEFLATED) as archive:
 
     for service, name, module in plugins:
         data = (root / module / 'target' / (name + '.jar')).read_bytes()
+        with ZipFile(BytesIO(data)) as jar:
+            if service == 'Velocity':
+                if json.loads(jar.read('velocity-plugin.json'))['id'] != name.lower():
+                    raise ValueError(f'Unexpected Velocity plugin identity in {name}')
+            elif 'plugin.yml' not in jar.namelist():
+                raise ValueError(f'Missing Paper descriptor in {name}')
         add(f'payload/{service}/{name}.jar', data, service=service, plugin=name.lower())
         for cfg in sorted((root / module / 'src/main/resources').glob('*.yml')):
             if cfg.name != 'plugin.yml':
